@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | EventPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="headerfooter.css">
+    <style>
+        :root { --gold: #D4AF37; }
+
+        body { background-color: #050505; color: white; margin: 0; }
+
+        .contact-wrapper { 
+            padding: 120px 20px 100px; /* Space for the fixed header */
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: 1fr 1.2fr; 
+            gap: 50px; 
+            min-height: calc(100vh - 400px); 
+        }
+        
+        /* Dashboard Styling */
+        .dashboard-panel { background: #0a0a0a; border: 1px solid #222; padding: 40px; border-radius: 10px; }
+        .dash-card { background: #111; padding: 20px; border-left: 4px solid var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 20px; }
+        .dash-card i { font-size: 1.5rem; color: var(--gold); }
+        .dash-card h4 { margin: 0; color: var(--gold); font-size: 1rem; }
+        .dash-card p { margin: 5px 0 0; color: #ccc; font-size: 0.9rem; }
+        
+        /* Form Styling */
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-group input, .form-group textarea, .form-group select { 
+            width: 100%; 
+            background: #111; 
+            border: 1px solid #333; 
+            padding: 15px; 
+            color: white; 
+            border-radius: 5px; 
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); outline: none; }
+        .submit-btn { 
+            background: var(--gold); 
+            color: black; 
+            border: none; 
+            padding: 18px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: #b8952e; transform: translateY(-2px); }
+        
+        @media (max-width: 900px) { 
+            .contact-wrapper { grid-template-columns: 1fr; padding-top: 100px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <main class="contact-wrapper">
+        <div class="dashboard-panel">
+            <h2 class="gold-text">Connect with Us</h2>
+            <p style="color: #888; margin-bottom: 30px;">Our team is available 24/7 for luxury event consultations.</p>
+            
+            <div class="dash-card">
+                <i class="fas fa-headset"></i>
+                <div><h4>Hotline</h4><p>+91 98765 43210</p></div>
+            </div>
+            <div class="dash-card">
+                <i class="fas fa-envelope-open-text"></i>
+                <div><h4>Email Us</h4><p>concierge@eventpro.com</p></div>
+            </div>
+            <div class="dash-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <div><h4>Headquarters</h4><p>MG Road, Bengaluru, India</p></div>
+            </div>
+            
+            <div style="height: 200px; background: #1a1a1a; margin-top: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; border: 1px dashed #444;">
+                <p style="color: #444;"><i class="fas fa-map"></i> Google Maps Loading...</p>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <form class="contact-form">
+                <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+                <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+                <div class="form-group">
+                    <select id="event-type" name="event-type">
+                        <option value="wedding">Wedding Inquiry</option>
+                        <option value="corporate">Corporate Gala</option>
+                        <option value="private">Private Celebration</option>
+                    </select>
+                </div>
+                <div class="form-group"><textarea rows="6" placeholder="Tell us about your event vision..."></textarea></div>
+                <button type="submit" class="submit-btn">Send Proposal Request</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="main-footer"></div>
+
+    <script src="layout.js"></script>
+
+    <script>
+        // Set dropdown value from URL parameters
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+            if (type) {
+                const select = document.getElementById('event-type');
+                if (select) select.value = type;
+            }
+        });
+    </script>
+
+    <script>
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+        alert("Please login to access this premium section.");
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+/* =========================================
+   EVENTPRO ULTRA - CORE STYLES
+   ========================================= */
+
+:root {
+    --black: #000000;
+    --gold: #D4AF37;
+    --white: #ffffff;
+    --grey: #888888;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+body { 
+    background-color: var(--black); 
+    color: var(--white); 
+    overflow-x: hidden; 
+}
+
+/* --- Force Header Visibility --- */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    padding: 20px 0;
+    /* This MUST be higher than hero z-index */
+    z-index: 9999 !important; 
+    transition: 0.4s;
+    /* Ensuring the container doesn't hide the logo */
+    display: block !important;
+}
+
+/* Ensure the logo text and icon have colors that stand out */
+.logo-box {
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    position: relative;
+    z-index: 10000 !important;
+}
+
+.gold-icon {
+    color: #D4AF37 !important;
+    margin-right: 10px;
+    font-size: 1.5rem;
+    display: inline-block !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+}
+
+.logo-text {
+    color: #ffffff !important;
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Adjust the Hero so it doesn't cover the Header */
+.hero {
+    z-index: 1; /* Keep hero low */
+}
+
+.hero-overlay {
+    z-index: 2; /* Keep overlay low */
+}
+
+.hero-content {
+    z-index: 3; /* Keep text low */
+}
+
+/* --- NAVBAR & LOGO --- */
+header {
+    position: fixed;
+    width: 100%;
+    padding: 20px 0;
+    z-index: 1000;
+    transition: 0.4s;
+}
+
+header.scrolled { 
+    background: rgba(0,0,0,0.9); 
+    border-bottom: 1px solid var(--gold); 
+    padding: 12px 0; 
+}
+
+.nav-container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 20px; 
+}
+
+/* THE CROWN FIX: Added specific alignment and font-weight */
+.logo-box {
+    display: flex;
+    align-items: center;
+    text-decoration: none !important;
+    border: none;
+}
+
+.gold-icon { 
+    color: var(--gold) !important; 
+    margin-right: 10px; 
+    font-size: 1.4rem; 
+    display: inline-block !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important; /* Forces the 'Solid' Crown to appear */
+    transition: 0.3s ease;
+}
+
+.logo-text { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    color: var(--white);
+    text-decoration: none; 
+}
+
+.gold-text { color: var(--gold); }
+
+.logo-box:hover .gold-icon {
+    transform: translateY(-2px) scale(1.1);
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.6));
+}
+
+.nav-links { list-style: none; display: flex; gap: 20px; }
+.nav-links a { color: var(--white); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+.nav-links a:hover { color: var(--gold); } 
+
+/* --- HERO SECTION (Infinite Slider) --- */
+.hero {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-image: url('https://images.unsplash.com/photo-1519167758481-83f29c1b4d1e?auto=format&fit=crop&w=1920&q=80');
+    animation: heroSlider 16s infinite; 
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+@keyframes heroSlider {
+    0%, 100% { background-image: url('https://images.unsplash.com/photo-1519167758481-83f29c1b4d1e?auto=format&fit=crop&w=1920&q=80'); }
+    25% { background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=80'); }
+    50% { background-image: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1920&q=80'); }
+    75% { background-image: url('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1920&q=80'); }
+}
+
+.hero-content { position: relative; z-index: 5; }
+.hero-content h1 { font-family: 'Playfair Display', serif; font-size: 4rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+.hero-subtitle { color: var(--gold); letter-spacing: 5px; font-size: 0.9rem; margin-bottom: 10px; }
+
+/* --- HERO BUTTONS --- */
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.hero-btns a {
+    text-decoration: none;
+    font-family: 'Syncopate', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #000 !important;
+    padding: 20px 45px;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--gold) !important;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    transform: translateY(-5px);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff !important;
+    padding: 20px 45px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold) !important;
+    background: rgba(212, 175, 55, 0.08);
+    transform: translateY(-5px);
+}
+
+/* --- STATS SECTION --- */
+.stats { padding: 60px 0; background: #080808; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; max-width: 1200px; margin: 0 auto; }
+.stat-item h2 { font-size: 3rem; color: var(--gold); font-family: 'Playfair Display', serif; }
+.stat-item p { font-size: 0.8rem; color: var(--grey); text-transform: uppercase; }
+
+/* --- SERVICES --- */
+.services { padding: 80px 0; }
+.section-title { text-align: center; margin-bottom: 40px; }
+.gold-divider { width: 50px; height: 3px; background: var(--gold); margin: 15px auto; }
+
+.services-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 25px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+.card { 
+    background: #111; 
+    border: 1px solid #222; 
+    overflow: hidden; 
+    transition: all 0.4s ease-in-out;
+    cursor: pointer;
+}
+
+.card img { width: 100%; height: 200px; object-fit: cover; }
+.card-body { padding: 25px; text-align: center; }
+
+.card:hover {
+    border-color: var(--gold);
+    box-shadow: 0px 0px 20px rgba(212, 175, 55, 0.4); 
+    transform: translateY(-10px);
+}
+.card:hover h3 { color: var(--gold); }
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .footer-grid, .stats-grid { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+    .nav-links { display: none; }
+}

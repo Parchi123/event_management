@@ -1,0 +1,221 @@
+/* =========================================
+   EVENTPRO ULTRA - THE ULTIMATE DESIGN SYSTEM
+   ========================================= */
+
+:root {
+    --gold: #D4AF37;
+    --gold-bright: #FFD700;
+    --black: #050505;
+    --glass: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --font-heading: 'Syncopate', sans-serif;
+    --font-accent: 'Cinzel Decorative', cursive;
+    --font-main: 'Inter', sans-serif;
+}
+
+/* 1. RESET & FOUNDATION */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.ultra-pro-max {
+    background-color: var(--black);
+    color: #ffffff;
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+    cursor: none; /* Required for custom gold cursor */
+}
+
+/* 2. CUSTOM KINETIC CURSOR */
+.cursor {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-follower {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* 4. CINEMATIC HERO */
+.master-hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-video-mask {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.hero-video-mask img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4);
+    transform: scale(1.1);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(0,0,0,0.8) 0%, transparent 100%);
+    z-index: -1;
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 8rem);
+    line-height: 0.9;
+    margin: 20px 0;
+}
+
+.main-title i {
+    font-family: var(--font-accent);
+    color: var(--gold);
+    font-style: normal;
+}
+
+/* 5. THE EDITORIAL GRID SYSTEM */
+.pro-section {
+    padding: 100px 10%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pro-section.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+}
+
+.pro-section.reverse .section-grid { direction: rtl; }
+.pro-section.reverse .text-card { direction: ltr; }
+
+/* 6. MEDIA & FRAME DESIGN */
+.media-frame {
+    position: relative;
+    height: 550px;
+}
+
+.media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%);
+    transition: 0.8s ease;
+}
+
+.frame-accent {
+    position: absolute;
+    inset: -20px;
+    border: 1px solid var(--gold);
+    z-index: -1;
+    transform: translate(40px, 40px);
+    transition: 0.6s ease;
+}
+
+.pro-section:hover .media-frame img { filter: grayscale(0%); transform: scale(1.02); }
+.pro-section:hover .frame-accent { transform: translate(15px, 15px); }
+
+/* 7. LUXURY GLASS CARDS */
+.text-card {
+    padding: 60px;
+    background: var(--glass);
+    backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+
+.serial-no {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 5px;
+    font-size: 0.75rem;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.cinzel {
+    font-family: var(--font-accent);
+    font-size: clamp(2.5rem, 3.5vw, 4.5rem);
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+.text-card p {
+    color: #999;
+    font-size: 1rem;
+    margin-bottom: 40px;
+}
+
+/* 8. TAGS */
+.capabilities {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cap-item {
+    border: 1px solid #333;
+    padding: 8px 18px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+/* 9. RESPONSIVE OPTIMIZATION */
+@media (max-width: 900px) {
+    body { cursor: auto; }
+    .cursor, .cursor-follower { display: none; }
+    
+    .section-grid { grid-template-columns: 1fr; }
+    .media-frame { height: 400px; }
+    .text-card { 
+        margin-top: -100px; 
+        width: 95%; 
+        margin-left: auto; 
+        margin-right: auto;
+        padding: 40px;
+    }
+    .pro-section { padding: 60px 5%; }
+}
+

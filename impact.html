@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Begin Your Legacy | EventPro Ultra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="headerfooter.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #050505;
+        }
+
+        body {
+            margin: 0;
+            background: var(--black);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .contact-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1400px;
+            width: 100%;
+            height: 85vh;
+            /* Removed the white/glass box styles here */
+        }
+
+        /* LEFT SIDE: Full Bleed Image */
+        .contact-info {
+            position: relative;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* RIGHT SIDE: Seamless Form */
+        .contact-form {
+            padding: 80px;
+            background: transparent; /* Completely removed the box background */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 12px 0;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.4s;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            color: #666;
+            text-transform: uppercase;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            pointer-events: none;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label,
+        .input-group select:focus ~ label {
+            top: -18px;
+            color: var(--gold);
+            font-size: 0.55rem;
+        }
+
+        .input-group input:focus {
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--gold);
+            border: none;
+            padding: 22px;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: 0.5s;
+            color: #000;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: #fff;
+            letter-spacing: 6px;
+        }
+
+        .info-tag {
+            color: var(--gold);
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+        }
+
+        .cinzel { font-family: 'Cinzel Decorative', cursive; }
+
+        @media (max-width: 1024px) {
+            .contact-container { grid-template-columns: 1fr; height: auto; }
+            .contact-info { height: 500px; padding: 40px; }
+            .contact-form { padding: 60px 40px; }
+        }
+    </style>
+</head>
+<body>
+<div id="navbar"></div>
+<div class="contact-wrapper">
+    <div class="contact-container">
+        <div class="contact-info">
+            <div>
+                <span class="info-tag">CONCIERGE</span>
+                <h2 class="cinzel" style="font-size: 3.5rem; margin-top: 20px; line-height: 1.1;">
+                    DESIGNING <br>YOUR <i style="color: var(--gold); font-style: normal;">LEGACY</i>
+                </h2>
+            </div>
+
+            <div style="color: #666; font-size: 0.7rem; letter-spacing: 3px;">
+                <p>BENGALURU • UDAIPUR • MUMBAI</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <form action="#">
+                <div class="input-group">
+                    <input type="text" required>
+                    <label>Principal Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" required>
+                    <label>Secure Email</label>
+                </div>
+                <div class="input-group">
+                    <select required style="color: #fff;">
+                        <option value="" disabled selected></option>
+                        <option value="wedding" style="background: #111;">Imperial Wedding</option>
+                        <option value="summit" style="background: #111;">Corporate Summit</option>
+                        <option value="heritage" style="background: #111;">Heritage Mandap</option>
+                    </select>
+                    <label>Event Classification</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" required>
+                    <label>Anticipated Guest Count</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">REQUEST CONSULTATION</button>
+            </form>
+        </div>
+    </div>
+</div>
+<div id="main-footer"></div>
+
+<script src="layout.js"></script>
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = document.querySelector('.contact-form');
+    
+    // Smooth fade out
+    form.style.opacity = '0';
+    
+    setTimeout(() => {
+        form.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <h2 class="cinzel" style="color: #D4AF37; font-size: 2.5rem;">Request Received</h2>
+                <p style="letter-spacing: 2px; color: #fff; font-size: 0.8rem; text-transform: uppercase;">
+                    Our Private Office will contact you within 24 hours.
+                </p>
+                <div style="width: 50px; height: 1px; background: #D4AF37; margin: 30px auto;"></div>
+                <a href="home.html" style="color: #666; text-decoration: none; font-size: 0.7rem; letter-spacing: 3px;">RETURN TO HOME</a>
+            </div>
+        `;
+        form.style.opacity = '1';
+    }, 500);
+});
+</script>
+<script>
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+        alert("Please login to access this premium section.");
+        window.location.href = 'login.html';
+    }
+</script>
+
+</body>
+</html>

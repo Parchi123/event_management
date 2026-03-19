@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterpiece Collection | EventPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="headerfooter.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #050505;
+            --white: #ffffff;
+            --grey: #888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section for Gallery */
+        .gallery-hero {
+            padding: 180px 5% 60px; /* Increased top padding to prevent header touching */
+            text-align: center;
+            background: linear-gradient(to bottom, #0a0a0a, var(--black));
+        }
+
+        .gallery-hero h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--gold);
+            margin-bottom: 15px;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+        }
+
+        .gallery-hero p {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.7rem;
+            color: var(--grey);
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* Filter Buttons Styling */
+        .filter-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #222;
+            color: var(--grey);
+            padding: 12px 28px;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Gallery Grid Layout */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px 5% 120px; /* Increased top padding here too */
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            background: #111;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 35px;
+            opacity: 0;
+            transition: 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #ddd;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-hero { padding: 140px 5% 40px; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <main>
+        <section class="gallery-hero">
+            <h1>THE ARCHIVE</h1>
+            <p>Curated Excellence in Luxury Events</p>
+            
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Collections</button>
+                <button class="filter-btn" data-filter="wedding">Weddings</button>
+                <button class="filter-btn" data-filter="corporate">Corporate</button>
+                <button class="filter-btn" data-filter="social">Elite Socials</button>
+            </div>
+        </section>
+
+        <div class="gallery-grid" id="gallery">
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=800"><div class="gallery-overlay"><h3>Palace Mandap</h3><p>Udaipur</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=800"><div class="gallery-overlay"><h3>Royal Banquet</h3><p>Jodhpur</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800"><div class="gallery-overlay"><h3>Floral Heaven</h3><p>Mumbai</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=800"><div class="gallery-overlay"><h3>Gold Jubilee</h3><p>Bengaluru</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800"><div class="gallery-overlay"><h3>Grand Reception</h3><p>Delhi</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1543157145-f78c636d023d?q=80&w=800"><div class="gallery-overlay"><h3>Spring Aisle</h3><p>Pune</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?q=80&w=800"><div class="gallery-overlay"><h3>Midnight Bloom</h3><p>Mysuru</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=800"><div class="gallery-overlay"><h3>Vintage Vows</h3><p>Goa</p></div></div>
+            
+            <div class="gallery-item" data-category="corporate"><img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800"><div class="gallery-overlay"><h3>Tech Summit</h3><p>Bengaluru</p></div></div>
+            <div class="gallery-item" data-category="corporate"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=800"><div class="gallery-overlay"><h3>CEO Dialogue</h3><p>Dubai</p></div></div>
+            <div class="gallery-item" data-category="corporate"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=800"><div class="gallery-overlay"><h3>Vision Expo</h3><p>Munich</p></div></div>
+            <div class="gallery-item" data-category="corporate"><img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=800"><div class="gallery-overlay"><h3>Couture Launch</h3><p>Mumbai</p></div></div>
+            
+            <div class="gallery-item" data-category="social"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800"><div class="gallery-overlay"><h3>Electronic Night</h3><p>Goa</p></div></div>
+            <div class="gallery-item" data-category="social"><img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=800"><div class="gallery-overlay"><h3>Masquerade</h3><p>Mumbai</p></div></div>
+            <div class="gallery-item" data-category="social"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=800"><div class="gallery-overlay"><h3>Neon Sky</h3><p>Singapore</p></div></div>
+            <div class="gallery-item" data-category="social"><img src="https://images.unsplash.com/photo-1514525253361-b8cd483f3987?q=80&w=800"><div class="gallery-overlay"><h3>Poolside Glam</h3><p>Saint-Tropez</p></div></div>
+            
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1512104416935-722e6c852123?q=80&w=800"><div class="gallery-overlay"><h3>White Wedding</h3><p>Shimla</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=800"><div class="gallery-overlay"><h3>Garden Glamour</h3><p>Chandigarh</p></div></div>
+            <div class="gallery-item" data-category="wedding"><img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?q=80&w=800"><div class="gallery-overlay"><h3>Starlight Gala</h3><p>London</p></div></div>
+        </div>
+    </main>
+
+    <div id="main-footer"></div>
+
+    <script src="layout.js"></script>
+
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }, 400);
+                });
+            });
+        });
+    </script>
+
+    <script>
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+        alert("Please login to access this premium section.");
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

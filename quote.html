@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry & Inspiration | EventPro Ultra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="services.css">
+    <link rel="stylesheet" href="headerfooter.css">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #050505;
+            --white: #ffffff;
+        }
+
+        /* --- Page Layout --- */
+        body.quote-page {
+            background: var(--black);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animated Luxury Background */
+        .bg-video-wrap {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            animation: slowZoom 20s infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* --- Main Quote Container --- */
+        .quote-container {
+            flex: 1; /* Pushes footer to bottom */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 40px 80px;
+            z-index: 10;
+        }
+
+        .quote-box {
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #quote-text {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.6);
+        }
+
+        #quote-author {
+            font-family: 'Syncopate', sans-serif;
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Buttons --- */
+        .action-group {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background: var(--gold);
+            color: #000 !important;
+            padding: 18px 40px;
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.7rem;
+            border-radius: 50px;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            border: none;
+        }
+
+        .btn-main:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-refresh {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-refresh:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* --- FOOTER VISIBILITY FIX --- */
+        #main-footer {
+            background: #000 !important;
+            position: relative;
+            z-index: 20;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px 0;
+            color: var(--white) !important;
+        }
+
+        #main-footer * {
+            color: var(--white) !important; /* Forces all injected text to white */
+        }
+
+        #main-footer a {
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        #main-footer a:hover {
+            color: var(--gold) !important;
+        }
+
+        #main-footer h4, 
+        #main-footer .footer-logo, 
+        #main-footer .gold-text {
+            color: var(--gold) !important;
+        }
+
+        /* Animations */
+        .fade-out { opacity: 0; transform: translateY(-20px); transition: 0.5s; }
+        .fade-in { opacity: 1; transform: translateY(0); transition: 0.5s; }
+
+        /* Cursor Styling */
+        .cursor { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%); }
+        .cursor-follower { position: fixed; width: 30px; height: 30px; border: 1px solid var(--gold); border-radius: 50%; z-index: 9998; pointer-events: none; transition: 0.15s ease-out; transform: translate(-50%, -50%); }
+
+    </style>
+</head>
+<body class="quote-page">
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div id="navbar"></div>
+
+    <div class="bg-video-wrap"></div>
+
+    <main class="quote-container">
+        <div class="quote-box">
+            <h1 id="quote-text" class="fade-in">"Events are the architecture of memories."</h1>
+            <p id="quote-author">EventPro Ultra Philosophy</p>
+        </div>
+
+        <div class="action-group">
+            <button class="btn-refresh" onclick="newQuote()">Next Inspiration</button>
+            <a href="contact.html" class="btn-main">Get Your Custom Quote</a>
+        </div>
+    </main>
+
+    <div id="main-footer"></div>
+
+    <script src="layout.js"></script>
+
+    <script>
+        const quotes = [
+            "Your vision, our meticulous execution.",
+            "Crafting imperial moments in every detail.",
+            "Where heritage meets high-end luxury.",
+            "Events are not just dates; they are legacies.",
+            "Turning grand dreams into cultural landmarks.",
+            "Luxury is in each detail, not just the scale.",
+            "Architecture of moments, designed for you.",
+            "India's premier suite for bespoke celebrations.",
+            "Tradition curated for the modern elite.",
+            "Every ritual deserves a royal stage.",
+            "Mastering the art of seamless grandeur.",
+            "Bespoke. Bold. Beautifully EventPro.",
+            "Elevating your milestones to masterpieces.",
+            "White-glove hospitality for your inner circle.",
+            "The standard of luxury in Indian event design.",
+            "Memories etched in gold and floral art.",
+            "From palace takeovers to intimate soirées.",
+            "Synchronizing splendor with precision logistics.",
+            "Your story, told through cinematic design.",
+            "The ultimate destination for elite engagements.",
+            "Curating sanctity and style for every home.",
+            "High-stakes strategy, high-fashion production.",
+            "Designing experiences that transcend time.",
+            "Authentic heritage. Unmatched luxury.",
+            "Precision in planning. Passion in execution."
+        ];
+
+        function newQuote() {
+            const textEl = document.getElementById('quote-text');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            
+            textEl.classList.add('fade-out');
+            
+            setTimeout(() => {
+                textEl.innerText = `"${quotes[randomIndex]}"`;
+                textEl.classList.remove('fade-out');
+                textEl.classList.add('fade-in');
+            }, 500);
+        }
+
+        // Custom Cursor Movement
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+        });
+    </script>
+    <script>
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+        alert("Please login to access this premium section.");
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>
